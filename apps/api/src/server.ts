@@ -12,6 +12,7 @@ export const createServer = (): Express => {
     .use(json())
     .use(cors())
     .get("/message/:name", (req, res) => {
+			console.log(req.params)
       return res.json({ message: `hello ${req.params.name}` });
     })
     .get("/status", (_, res) => {
